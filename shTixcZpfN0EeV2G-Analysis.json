@@ -1,0 +1,1017 @@
+{
+  "name": "Analysis",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "19LCYK88_BtM42XqQPCCUnLoujQ43OgCCloQYY78CoII",
+          "mode": "list",
+          "cachedResultName": "Message Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19LCYK88_BtM42XqQPCCUnLoujQ43OgCCloQYY78CoII/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Clients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19LCYK88_BtM42XqQPCCUnLoujQ43OgCCloQYY78CoII/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        160,
+        -710
+      ],
+      "id": "142603e6-2660-4cdf-9d37-80488f67685d",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QnGkajQjeysxZcJW",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "instructions": "// Get all rows from the \"Get row(s) in sheet1\" node\nconst rows = $items(\"Get row(s) in sheet1\").map(item => item.json);\n\n// Merge all rows into one single string (or JSON)\nconst merged = rows.map(row => {\n  return Object.entries(row).map(([key, value]) => `${key}: ${value}`).join(', ');\n}).join('\\n');\n\n// Return as one single JSON item\nreturn [\n  {\n    json: {\n      mergedSheet: merged\n    }\n  }\n];\n",
+        "codeGeneratedForPrompt": "// Get all rows from the \"Get row(s) in sheet1\" node\nconst rows = $items(\"Get row(s) in sheet1\").map(item => item.json);\n\n// Merge all rows into one single string (or JSON)\nconst merged = rows.map(row => {\n  return Object.entries(row).map(([key, value]) => `${key}: ${value}`).join(', ');\n}).join('\\n');\n\n// Return as one single JSON item\nreturn [\n  {\n    json: {\n      mergedSheet: merged\n    }\n  }\n];\n",
+        "jsCode": "const rows = $(\"Get row(s) in sheet1\")\n  .all()\n  .map((item) => item.json);\n\nconst merged = rows\n  .map((row) => {\n    return Object.entries(row)\n      .map(([key, value]) => `${key}: ${value}`)\n      .join(\", \");\n  })\n  .join(\"\\n\");\n\nreturn [\n  {\n    json: {\n      mergedSheet: merged,\n    },\n  },\n];\n"
+      },
+      "type": "n8n-nodes-base.aiTransform",
+      "typeVersion": 1,
+      "position": [
+        1480,
+        -960
+      ],
+      "id": "9dbf04b6-6ddd-438d-8a9a-ac48231b8740",
+      "name": "AI Transform"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this data. This data is from Slack and it consists of messages from the client and employee. \n\n{{ $json.mergedSheet }}\n\nThis is what I want you to analyze and return: \n\nNumber of employee replies\nClient channel ID\nDate \nEmployee Name \nClient Name\n\n\n\nThe employee might be either one of these \nSebastian\tU07L1LL6LCE\nKevin\tU02G00JJTGE\nKorbinian\tU08EXU4D47Q\nIgnore this user- Arian  U018KNYP4SV\nAny other user ID is a CLIENT. \n\nReturn name of employee from one of the above, if there is no employee name return \"Unknown\"\n\nThe client might be one of these: \n\nclient_7oclock_ext\tC07C6D6LPD5\nclient_alpenkalk_ext\tC08V696D9L4\nclient_bikeheroes_ext\tC08M4P4EDC4\nclient_caps_ext\tC06RL5X5J3G\nclient_drip-deal_ext\tC07MPVC22SG\nclient_freiluftkind_ext\tC06LKF49VMW\nclient_genussberlin_ext\tC08UVMYJHDX\nclient_gravet_ext\tC07MH4ULRKP\nclient_helvetus_ext\tC087SLSRW9Y\nclient_jarfood_ext\tC091Z8MRBPS\nclient_lb24_ext\tC02F14077TP\nclient_luamaya_ext\tC07L9AGSH7A\nclient_oceanwash_ext\tC086WPNA5KP\nclient_öklo_ext\tC031395PH4N\nclient_outdoor-held_ext\tC07HLN8N1T5\nclient_pammys_ext\tC08C1JNGJBV\nclient_phc_ext2\tC07FPNB6DLK\nclient_schlappy_ext\tC089SCXQRR6\nclient_shape-in_ext\tC08L0U9906L\nclient_terrapeak_ext\tC07038VL1D3\nclient_trywellbe_ext\tC08FH8ESZ4K\nclient_vetain_ext\tC06RVENSMNU\nclient_amdor_ext\tC08E41KKAUD\nclient_aufunddavon_ext\tC08QH17JZEV\nclient_gardinen21_ext\tC07P6QNULM6\nclient_holystrom_ext\tC0788GEJRCG\nclient_inaska_ext\tC06EL24BR53\nclient_koanna_ext\tC06TC0DPRSM\nclient_lamiso_ext\tC07KY3LD9AL\nclient_lynis_ext\tC086ZL9KV7G\nclient_motul_ext\tC0601QC376W\nclient_nutrifoodz_ext\tC08G76XM2DV\nclient_perücke24_ext\tC074MQ5E5L6\nclient_petblooms_ext\tC08Q8FN3QTW\nclient_pickupmatte_ext\tC089BS42RSS\nclient_reha-sleep_ext\tC092ETB65H9\nclient_wisch-star_ext\tC08LMBBN0KZ\n\nReturn name of client from one of the above. \n",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1700,
+        -960
+      ],
+      "id": "9072b0cc-9326-4308-80b8-dfde075739f3",
+      "name": "AI Agent",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1720,
+        -740
+      ],
+      "id": "ea5b1c58-f674-442a-9ace-5f7090ffe6b7",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "LDwcpQ2PhtypCP7z",
+          "name": "OpenAi account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"employeename\":\"\",\n  \"numreplies\":\"\",\n  \"date\":\"\",\n  \"channelid\":\"\",\n  \"clientname\":\"\"\n\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1840,
+        -740
+      ],
+      "id": "fdbfefdb-344f-4900-9a7c-337c6207f3e4",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o",
+          "mode": "list",
+          "cachedResultName": "Slack Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('AI Agent').item.json.output.employeename }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $json.formattedDate }}",
+            "Client channel": "={{ $('AI Agent').item.json.output.clientname }}",
+            "Average response time": "={{ $('AI Agent1').item.json.output.avgresponsetime }}",
+            "Response": "={{ $('AI Agent2').item.json.output.responses }}",
+            "Total messages": "={{ $('AI Agent').item.json.output.numreplies }}",
+            "Unanswered messages": "={{ $('AI Agent2').item.json.output.unanswered }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Client channel",
+              "displayName": "Client channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Response",
+              "displayName": "Response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total messages",
+              "displayName": "Total messages",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Average response time",
+              "displayName": "Average response time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Unanswered messages",
+              "displayName": "Unanswered messages",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        3580,
+        -960
+      ],
+      "id": "d5282708-1c55-4dbb-a5e2-9bde00e937ab",
+      "name": "Append row in sheet",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QnGkajQjeysxZcJW",
+          "name": "Google Sheets account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o",
+          "mode": "list",
+          "cachedResultName": "Slack Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 513278773,
+          "mode": "list",
+          "cachedResultName": "Client Satisfaction",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o/edit#gid=513278773"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Client": "={{ $json['Client channel'] }}",
+            "Score": "={{ $('AI Agent3').item.json.output.score }}",
+            "Date": "={{ $('Date & Time').item.json.formattedDate }}",
+            "Positive Momentum": "={{ $('AI Agent3').item.json.output.momentum }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Positive Momentum",
+              "displayName": "Positive Momentum",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Client",
+              "displayName": "Client",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        3800,
+        -960
+      ],
+      "id": "304dde26-911f-4575-a4e1-c7f9e6be8572",
+      "name": "Append row in sheet1",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QnGkajQjeysxZcJW",
+          "name": "Google Sheets account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 23
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -60,
+        -710
+      ],
+      "id": "40b6b2dc-93dc-47f4-b8aa-52fe1a62d160",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "19LCYK88_BtM42XqQPCCUnLoujQ43OgCCloQYY78CoII",
+          "mode": "list",
+          "cachedResultName": "Message Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19LCYK88_BtM42XqQPCCUnLoujQ43OgCCloQYY78CoII/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Get row(s) in sheet').item.json.client }}",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "is thread",
+              "lookupValue": "={{ $json.formattedDate }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        820,
+        -960
+      ],
+      "id": "e678a294-03ab-49d5-aace-8a6284db3b1c",
+      "name": "Get row(s) in sheet1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QnGkajQjeysxZcJW",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        380,
+        -710
+      ],
+      "id": "2ad1b759-fb39-4b4a-9409-e7a33437a4f7",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4020,
+        -960
+      ],
+      "id": "ca0a0ecd-7df5-4c73-a1eb-0edf5ea1d63b",
+      "name": "Wait",
+      "webhookId": "ed721e1f-5947-4234-83cc-1ea8409438a8"
+    },
+    {
+      "parameters": {
+        "operation": "clear",
+        "documentId": {
+          "__rl": true,
+          "value": "19LCYK88_BtM42XqQPCCUnLoujQ43OgCCloQYY78CoII",
+          "mode": "list",
+          "cachedResultName": "Message Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19LCYK88_BtM42XqQPCCUnLoujQ43OgCCloQYY78CoII/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Append row in sheet').item.json['Client channel'] }}",
+          "mode": "name"
+        },
+        "keepFirstRow": true
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        4240,
+        -840
+      ],
+      "id": "4304e9a3-4ea4-4a1d-b117-69e043a3e737",
+      "name": "Clear sheet",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QnGkajQjeysxZcJW",
+          "name": "Google Sheets account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst result = items.length && items[0]?.json?.text ? 1 : 0;\nreturn { result };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        -960
+      ],
+      "id": "0131a925-12c2-4022-b462-3e9131f7c469",
+      "name": "Code",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "71f5d6a9-8567-4058-8589-d292219c9c55",
+              "leftValue": "={{ $json.result }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1260,
+        -960
+      ],
+      "id": "c361c4db-f64d-45a8-a483-b015ab21cf16",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this data. This data is from Slack and it consists of messages from the client and employee. \n\n{{ $('AI Transform').item.json.mergedSheet }}\n\nThis is what I want you to analyze and return: \n\n- Average time taken to respond to client (convert ts to date and time to calculate)\n- String format xyz minutes or abc seconds\n\nStore output in JSON. \n\nThe slack messages contain:\n\nsender: either \"client\" or \"employee\"\n\ntimestamp: in Slack TS format (e.g., \"1697101200.000200\")\n\ntext: the message content \n\nRules:\n\nA \"response\" is when the employee replies after a client message, and before the client says anything again.\n\nIgnore multiple messages by the client until the employee replies.\n\nConvert timestamps to human-readable datetime to compute the delay.\n\nCompute the average of all such delays in minutes or seconds. output: \"[X] minutes/seconds\"\n\nThe employee might be either one of these \n\nSebastian\tU07L1LL6LCE\nKevin\tU02G00JJTGE\nKorbinian\tU08EXU4D47Q\nIgnore this user- Arian  U018KNYP4SV\nAny other user ID is a CLIENT. \n\nThe client might be one of these: \n\nclient_7oclock_ext\tC07C6D6LPD5\nclient_alpenkalk_ext\tC08V696D9L4\nclient_bikeheroes_ext\tC08M4P4EDC4\nclient_caps_ext\tC06RL5X5J3G\nclient_drip-deal_ext\tC07MPVC22SG\nclient_freiluftkind_ext\tC06LKF49VMW\nclient_genussberlin_ext\tC08UVMYJHDX\nclient_gravet_ext\tC07MH4ULRKP\nclient_helvetus_ext\tC087SLSRW9Y\nclient_jarfood_ext\tC091Z8MRBPS\nclient_lb24_ext\tC02F14077TP\nclient_luamaya_ext\tC07L9AGSH7A\nclient_oceanwash_ext\tC086WPNA5KP\nclient_öklo_ext\tC031395PH4N\nclient_outdoor-held_ext\tC07HLN8N1T5\nclient_pammys_ext\tC08C1JNGJBV\nclient_phc_ext2\tC07FPNB6DLK\nclient_schlappy_ext\tC089SCXQRR6\nclient_shape-in_ext\tC08L0U9906L\nclient_terrapeak_ext\tC07038VL1D3\nclient_trywellbe_ext\tC08FH8ESZ4K\nclient_vetain_ext\tC06RVENSMNU\nclient_amdor_ext\tC08E41KKAUD\nclient_aufunddavon_ext\tC08QH17JZEV\nclient_gardinen21_ext\tC07P6QNULM6\nclient_holystrom_ext\tC0788GEJRCG\nclient_inaska_ext\tC06EL24BR53\nclient_koanna_ext\tC06TC0DPRSM\nclient_lamiso_ext\tC07KY3LD9AL\nclient_lynis_ext\tC086ZL9KV7G\nclient_motul_ext\tC0601QC376W\nclient_nutrifoodz_ext\tC08G76XM2DV\nclient_perücke24_ext\tC074MQ5E5L6\nclient_petblooms_ext\tC08Q8FN3QTW\nclient_pickupmatte_ext\tC089BS42RSS\nclient_reha-sleep_ext\tC092ETB65H9\nclient_wisch-star_ext\tC08LMBBN0KZ",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        2060,
+        -960
+      ],
+      "id": "0d8c214f-3d1a-46f0-a557-a1051bfeb01c",
+      "name": "AI Agent1",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this data. This data is from Slack and it consists of messages from the client and employee. \n\n{{ $('AI Transform').item.json.mergedSheet }}\n\nThis is what I want you to analyze and return: \n\n1.  You are a 180-IQ conversation analyst trained to evaluate Slack message logs.\n\nTASK:\nDetect all client messages that are truly unanswered by an employee.  \nA message counts as unanswered only if:\n- It comes from a client (not employees: U07L1LL6LCE, U02G00JJTGE, U08EXU4D47Q, ignore U018KNYP4SV).\n- It reasonably requires a response (e.g., a question, a request, feedback that invites clarification).\n- No employee responded afterwards in the conversation.\n\nA message does NOT count as unanswered if:\n- It is just a courtesy or closing message (e.g., \"thanks\", \"got it\", emojis, acknowledgments).\n- It was followed by an employee response that sufficiently addresses it.\n\nOUTPUT FORMAT:\n[Client Name - Unanswered Message]\n\nDo not include row numbers, Slack IDs, timestamps, or extra columns.  \nIf there are no unanswered messages, return exactly:\nNone\n\n\n________\n2. return strictly TOP 2 BEST responses by the EMPLOYEE strictly, exclude responses/messages by client or anyone else 2 responses in total, not 2 per employee. \n\nthese are employees: \nSebastian\tU07L1LL6LCE\nKevin\tU02G00JJTGE\nKorbinian\tU08EXU4D47Q\n\nin some cases, if it's extremely bad return only 1 really bad response but if there are none, ignore(most cases ignore). \n\nReturn in EXACT format- [client name]-- [the exact response without user/channel IDs or row number]-- [good/bad]. [Reason]. \n\nin one JSON. separate each response(& their good/bad reason) with \"\\n\\n\" if there are multiple. \n\nStore neutral responses in separate variable. \n\nCRITERIA:\nGOOD ✅ → Decisive, proactive, strategic, and respectful (hits 3+ positives, no red flags). they shouldn't be basic, they should be EXTREMELY GOOD. Ignore basic messages. \n\nNEUTRAL ⚖️ → Some positives but inconsistent or weak (neither clearly good nor bad). \n\nBAD 🚫 → Weak, reactive, boundary issues, or defensive (2+ red flags).\n\n\nThe employee might be one of these:\n\nSebastian\tU07L1LL6LCE\nKevin\tU02G00JJTGE\nKorbinian\tU08EXU4D47Q\nIGNORE this user- Arian  U018KNYP4SV\nAny other user ID is a CLIENT. \n\nThe client might be one of these(only one): \n\nclient_7oclock_ext\tC07C6D6LPD5\nclient_alpenkalk_ext\tC08V696D9L4\nclient_bikeheroes_ext\tC08M4P4EDC4\nclient_caps_ext\tC06RL5X5J3G\nclient_drip-deal_ext\tC07MPVC22SG\nclient_freiluftkind_ext\tC06LKF49VMW\nclient_genussberlin_ext\tC08UVMYJHDX\nclient_gravet_ext\tC07MH4ULRKP\nclient_helvetus_ext\tC087SLSRW9Y\nclient_jarfood_ext\tC091Z8MRBPS\nclient_lb24_ext\tC02F14077TP\nclient_luamaya_ext\tC07L9AGSH7A\nclient_oceanwash_ext\tC086WPNA5KP\nclient_öklo_ext\tC031395PH4N\nclient_outdoor-held_ext\tC07HLN8N1T5\nclient_pammys_ext\tC08C1JNGJBV\nclient_phc_ext2\tC07FPNB6DLK\nclient_schlappy_ext\tC089SCXQRR6\nclient_shape-in_ext\tC08L0U9906L\nclient_terrapeak_ext\tC07038VL1D3\nclient_trywellbe_ext\tC08FH8ESZ4K\nclient_vetain_ext\tC06RVENSMNU\nclient_amdor_ext\tC08E41KKAUD\nclient_aufunddavon_ext\tC08QH17JZEV\nclient_gardinen21_ext\tC07P6QNULM6\nclient_holystrom_ext\tC0788GEJRCG\nclient_inaska_ext\tC06EL24BR53\nclient_koanna_ext\tC06TC0DPRSM\nclient_lamiso_ext\tC07KY3LD9AL\nclient_lynis_ext\tC086ZL9KV7G\nclient_motul_ext\tC0601QC376W\nclient_nutrifoodz_ext\tC08G76XM2DV\nclient_perücke24_ext\tC074MQ5E5L6\nclient_petblooms_ext\tC08Q8FN3QTW\nclient_pickupmatte_ext\tC089BS42RSS\nclient_reha-sleep_ext\tC092ETB65H9\nclient_wisch-star_ext\tC08LMBBN0KZ ",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        -960
+      ],
+      "id": "99610cf4-8d7e-442a-b09c-9ca22550e74a",
+      "name": "AI Agent2",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this data. This data is from Slack and it consists of messages from the client and employee. \n\n{{ $('AI Transform').item.json.mergedSheet }}\n\nThis is what I want you to analyze and return: \n\n- Positive momentum in slack channel with reason\n- Client Happiness Score out of 10\n\nNOTE: Do not mention any slack IDs, only mention the name\n\n✅ Positive Momentum Criteria (Client is Fired Up)\nClient responds with enthusiasm or praise\n\nUpdates spark excited replies, emojis, or deeper questions\n\nMedia buyer shares wins or updates that clearly energize the client\n\nClient initiates ideas, wants to double down, or speeds things up\n\nOverall tone is forward-moving, excited, and aligned\n\n❌ Negative Momentum Criteria (Energy Drop)\nClient goes silent or gives short, non-committal replies\n\nUpdates receive no reactions or engagement\n\nOnly surface-level or obligatory responses from client\n\nLack of interest in updates, wins, or strategy\n\nClient tone is cold, skeptical, or disengaged.\n\nClient Happiness Score (out of 10):\n\n\n9–10: Delighted\n\nClient is excited, asks follow-up questions, uses emojis, praises results\n\nProactively suggests ideas or wants to scale/double down\n\nClearly feels momentum and partnership\n\n7–8: Satisfied\n\nResponds positively and acknowledges updates\n\nMay not be overly enthusiastic, but tone is warm and cooperative\n\nEngaged and aligned, even if not super vocal\n\n5–6: Lukewarm\n\nReplies are short or neutral\n\nNo visible frustration, but also no signs of excitement\n\nPassive tone, might be distracted or skeptical\n\n3–4: Unhappy\n\nPushes back, questions results, or shows signs of doubt\n\nLimited trust in direction, feels like relationship is strained\n\nReplies feel cold or emotionally checked out\n\n1–2: At Risk\n\nSilent or consistently negative tone\n\nComplaints, sarcasm, or disengagement\n\nHigh chance of churn if not turned around quickly \n\n\nThe employee might be either one of these \n\nSebastian\tU07L1LL6LCE\nKevin\tU02G00JJTGE\nKorbinian\tU08EXU4D47Q\nIgnore this user- Arian  U018KNYP4SV\nAny other user ID is a CLIENT. \n\n\nThe client might be one of these: \n\nclient_7oclock_ext\tC07C6D6LPD5\nclient_alpenkalk_ext\tC08V696D9L4\nclient_bikeheroes_ext\tC08M4P4EDC4\nclient_caps_ext\tC06RL5X5J3G\nclient_drip-deal_ext\tC07MPVC22SG\nclient_freiluftkind_ext\tC06LKF49VMW\nclient_genussberlin_ext\tC08UVMYJHDX\nclient_gravet_ext\tC07MH4ULRKP\nclient_helvetus_ext\tC087SLSRW9Y\nclient_jarfood_ext\tC091Z8MRBPS\nclient_lb24_ext\tC02F14077TP\nclient_luamaya_ext\tC07L9AGSH7A\nclient_oceanwash_ext\tC086WPNA5KP\nclient_öklo_ext\tC031395PH4N\nclient_outdoor-held_ext\tC07HLN8N1T5\nclient_pammys_ext\tC08C1JNGJBV\nclient_phc_ext2\tC07FPNB6DLK\nclient_schlappy_ext\tC089SCXQRR6\nclient_shape-in_ext\tC08L0U9906L\nclient_terrapeak_ext\tC07038VL1D3\nclient_trywellbe_ext\tC08FH8ESZ4K\nclient_vetain_ext\tC06RVENSMNU\nclient_amdor_ext\tC08E41KKAUD\nclient_aufunddavon_ext\tC08QH17JZEV\nclient_gardinen21_ext\tC07P6QNULM6\nclient_holystrom_ext\tC0788GEJRCG\nclient_inaska_ext\tC06EL24BR53\nclient_koanna_ext\tC06TC0DPRSM\nclient_lamiso_ext\tC07KY3LD9AL\nclient_lynis_ext\tC086ZL9KV7G\nclient_motul_ext\tC0601QC376W\nclient_nutrifoodz_ext\tC08G76XM2DV\nclient_perücke24_ext\tC074MQ5E5L6\nclient_petblooms_ext\tC08Q8FN3QTW\nclient_pickupmatte_ext\tC089BS42RSS\nclient_reha-sleep_ext\tC092ETB65H9\nclient_wisch-star_ext\tC08LMBBN0KZ\nIgnore all other user IDs ",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        2780,
+        -960
+      ],
+      "id": "2e86306c-d633-4708-bce9-3bb52672b290",
+      "name": "AI Agent3",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2080,
+        -740
+      ],
+      "id": "e7f1621d-b81b-4eb1-a63a-ed64e73ac0a2",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "wR4s7w4ut9v23Mtb",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"avgresponsetime\": \"\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2200,
+        -740
+      ],
+      "id": "594c2457-ec27-4b6a-bd95-3bb46c30186c",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"unanswered\":\"\",\n  \"responses\":\"\",\n  \"neutralresponses\":\"\"\n\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2560,
+        -740
+      ],
+      "id": "411d954a-2e06-48e9-82ab-6caf4979db82",
+      "name": "Structured Output Parser2"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2440,
+        -740
+      ],
+      "id": "f4082b84-47ea-47a4-a616-a8042fc50a8f",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "wR4s7w4ut9v23Mtb",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"momentum\": \"\",\n\t\"score\": \"\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2920,
+        -740
+      ],
+      "id": "f87ced4b-036a-4f39-af8a-ffd604f301b8",
+      "name": "Structured Output Parser3"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2800,
+        -740
+      ],
+      "id": "079dff2b-18cf-4fbb-abbd-a410f895b993",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "wR4s7w4ut9v23Mtb",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3140,
+        -960
+      ],
+      "id": "29b58f42-3247-4e22-bcf9-b15688ab4ba0",
+      "name": "Wait1",
+      "webhookId": "7d142806-c6ef-4d64-88cc-5458a2d80fe8"
+    },
+    {
+      "parameters": {
+        "operation": "formatDate",
+        "date": "={{ $now }}",
+        "format": "custom",
+        "customFormat": "dd/MM/yyyy",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dateTime",
+      "typeVersion": 2,
+      "position": [
+        3360,
+        -960
+      ],
+      "id": "442342a7-a1fd-4589-8c36-3b46d2d0fe23",
+      "name": "Date & Time"
+    },
+    {
+      "parameters": {
+        "operation": "formatDate",
+        "date": "={{ $now }}",
+        "format": "custom",
+        "customFormat": "dd/MM/yyyy",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dateTime",
+      "typeVersion": 2,
+      "position": [
+        600,
+        -960
+      ],
+      "id": "4b9e5a61-c4ab-4a30-adcb-237c53e198b2",
+      "name": "Date & Time1"
+    }
+  ],
+  "connections": {
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Transform": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Date & Time1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Clear sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Transform",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent3": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser3": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Date & Time": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Date & Time1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": {
+    "node:Schedule Trigger": {
+      "recurrenceRules": []
+    }
+  },
+  "pinData": {
+    "Schedule Trigger": [
+      {
+        "json": {
+          "timestamp": "2025-09-09T23:00:24.006+02:00",
+          "Readable date": "September 9th 2025, 11:00:24 pm",
+          "Readable time": "11:00:24 pm",
+          "Day of week": "Tuesday",
+          "Year": "2025",
+          "Month": "September",
+          "Day of month": "09",
+          "Hour": "23",
+          "Minute": "00",
+          "Second": "24",
+          "Timezone": "Europe/Berlin (UTC+02:00)"
+        }
+      }
+    ]
+  },
+  "triggerCount": 1,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

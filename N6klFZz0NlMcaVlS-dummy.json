@@ -1,0 +1,384 @@
+{
+  "name": "dummy",
+  "nodes": [
+    {
+      "parameters": {
+        "trigger": [
+          "message"
+        ],
+        "channelId": {
+          "__rl": true,
+          "value": "C08L1EQARG8",
+          "mode": "list",
+          "cachedResultName": "automations"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        -140,
+        -100
+      ],
+      "id": "27bb351b-6685-4f39-b631-48356532e049",
+      "name": "Slack Trigger",
+      "webhookId": "cb4f7e85-65f7-4055-830f-b58ae3d78e31",
+      "credentials": {
+        "slackApi": {
+          "id": "Zs1GNUDClkINCvLP",
+          "name": "Slack account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1VEeXPWPzk3dpuVdxGmlqidYkI5sFTptKC0MwLLWmdbk",
+          "mode": "list",
+          "cachedResultName": "dummy",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VEeXPWPzk3dpuVdxGmlqidYkI5sFTptKC0MwLLWmdbk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 221004696,
+          "mode": "list",
+          "cachedResultName": "Sheet3",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VEeXPWPzk3dpuVdxGmlqidYkI5sFTptKC0MwLLWmdbk/edit#gid=221004696"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message": "={{ $json.type }}",
+            "user": "={{ $json.user }}",
+            "ts": "={{ $json.ts }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "user",
+              "displayName": "user",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ts",
+              "displayName": "ts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "client_msg_id",
+              "displayName": "client_msg_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "team",
+              "displayName": "team",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "blocks",
+              "displayName": "blocks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event_ts",
+              "displayName": "event_ts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "channel_type",
+              "displayName": "channel_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        560,
+        200
+      ],
+      "id": "42da6d4d-d59b-4ff3-99bd-29fd02b3700e",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QnGkajQjeysxZcJW",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Help me sort all this into this sheet\n\nif  this variable= {{ $json.team }} is equal to T08KBGG6KTP then put it in the sub-sheet called all-ai. \n\n\nData: \n\ncolumn message: row {{ $json.text }}\ncolumn ts: row {{ $json.ts }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        20,
+        -100
+      ],
+      "id": "91b62b87-5299-4e37-939c-e123a1e05714",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        40,
+        120
+      ],
+      "id": "8a71ac84-8531-4cde-bd5e-f260384b3d22",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "wR4s7w4ut9v23Mtb",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Append rows in google sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1VEeXPWPzk3dpuVdxGmlqidYkI5sFTptKC0MwLLWmdbk",
+          "mode": "list",
+          "cachedResultName": "dummy",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VEeXPWPzk3dpuVdxGmlqidYkI5sFTptKC0MwLLWmdbk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Sheet', ``, 'string') }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        260,
+        120
+      ],
+      "id": "75b7e94b-9cf5-46e0-9e37-3697a9fa8a5d",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QnGkajQjeysxZcJW",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "user",
+        "operation": "getProfile",
+        "user": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        240,
+        240
+      ],
+      "id": "728660d9-a433-4925-a260-ef5ea575d87a",
+      "name": "Get a user's profile",
+      "webhookId": "13589fa7-f6a9-423c-bd2a-82e53f2c99ee",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "3kQXhAX5Jx4w7poS",
+          "name": "Slack account 4"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Slack Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        []
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {
+    "Slack Trigger": [
+      {
+        "json": {
+          "user": "U08KBGG72BX",
+          "type": "message",
+          "ts": "1752909448.773439",
+          "client_msg_id": "d1eac1f9-510f-451c-ae4f-d20170dd77a0",
+          "text": "aiprjflajlsdkfjpqwoerjf",
+          "team": "T08KBGG6KTP",
+          "blocks": [
+            {
+              "type": "rich_text",
+              "block_id": "+rq8e",
+              "elements": [
+                {
+                  "type": "rich_text_section",
+                  "elements": [
+                    {
+                      "type": "text",
+                      "text": "aiprjflajlsdkfjpqwoerjf"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "channel": "C08L1EQARG8",
+          "event_ts": "1752909448.773439",
+          "channel_type": "channel"
+        }
+      }
+    ]
+  },
+  "triggerCount": 1,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

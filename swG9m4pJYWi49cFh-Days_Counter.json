@@ -1,0 +1,560 @@
+{
+  "name": "Days Counter",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o",
+          "mode": "list",
+          "cachedResultName": "Slack Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Clients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -360,
+        400
+      ],
+      "id": "76ff3252-1252-4d23-bd30-87499747be4d",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QnGkajQjeysxZcJW",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 22
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -580,
+        405
+      ],
+      "id": "d3cdf578-647f-4431-8d75-8441d467effc",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "71f5d6a9-8567-4058-8589-d292219c9c55",
+              "leftValue": "={{ $json.result }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        180
+      ],
+      "id": "b8768ccc-d832-44a3-9d0b-44d75ab500a6",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "19LCYK88_BtM42XqQPCCUnLoujQ43OgCCloQYY78CoII",
+          "mode": "list",
+          "cachedResultName": "Message Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19LCYK88_BtM42XqQPCCUnLoujQ43OgCCloQYY78CoII/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $json.client }}",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        80,
+        180
+      ],
+      "id": "f3fc8fef-cdf2-450a-b327-a0bff164ff0f",
+      "name": "Get row(s) in sheet2",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QnGkajQjeysxZcJW",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst result = items.length && items[0]?.json?.text ? 1 : 0;\nreturn { result };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        300,
+        180
+      ],
+      "id": "56657b1b-c732-41db-be33-67a43470b615",
+      "name": "Code",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o",
+          "mode": "list",
+          "cachedResultName": "Slack Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1029701024,
+          "mode": "list",
+          "cachedResultName": "Clients-Days Unanswered",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o/edit#gid=1029701024"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Get row(s) in sheet2').first().json.channel }}",
+            "Days with no messages": "==0"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "client",
+              "displayName": "client",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Days with no messages",
+              "displayName": "Days with no messages",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        960,
+        180
+      ],
+      "id": "a78dcb2f-99d0-4070-a3e2-3ea7d9b32819",
+      "name": "Update row in sheet",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QnGkajQjeysxZcJW",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -140,
+        405
+      ],
+      "id": "3aea2c04-b4dd-45df-98e8-0af165ebf234",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o",
+          "mode": "list",
+          "cachedResultName": "Slack Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1029701024,
+          "mode": "list",
+          "cachedResultName": "Clients-Days Unanswered",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o/edit#gid=1029701024"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "id",
+              "lookupValue": "={{ $('Loop Over Items').first().json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        740,
+        380
+      ],
+      "id": "abcd3fb4-d467-47bd-b73b-00ce9b1120ab",
+      "name": "Get row(s) in sheet1",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QnGkajQjeysxZcJW",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o",
+          "mode": "list",
+          "cachedResultName": "Slack Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1029701024,
+          "mode": "list",
+          "cachedResultName": "Clients-Days Unanswered",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14awODZ2haq7wtwqWsgiEST-LEqRmwLaEnhN4P8kCj0o/edit#gid=1029701024"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "Days with no messages": "=={{ $json['Days with no messages'] }}+1"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "client",
+              "displayName": "client",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Days with no messages",
+              "displayName": "Days with no messages",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1180,
+        505
+      ],
+      "id": "38d9fd32-2b38-43f7-89bc-2fd9f9a72395",
+      "name": "Update row in sheet1",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QnGkajQjeysxZcJW",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        740,
+        180
+      ],
+      "id": "f00b27a9-cb52-4d72-837b-ccbba0842e45",
+      "name": "Wait1",
+      "webhookId": "d4bc3355-f5ff-498a-8470-b21613348a74"
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        380
+      ],
+      "id": "5d362d30-16b0-4705-b776-57dad541a985",
+      "name": "Wait",
+      "webhookId": "5f6698d1-f8cd-4c4e-a5ed-7c5fa2d26d89"
+    }
+  ],
+  "connections": {
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Get row(s) in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": {
+    "node:Schedule Trigger": {
+      "recurrenceRules": []
+    }
+  },
+  "pinData": {
+    "Schedule Trigger": [
+      {
+        "json": {
+          "timestamp": "2025-09-07T22:00:09.006+02:00",
+          "Readable date": "September 7th 2025, 10:00:09 pm",
+          "Readable time": "10:00:09 pm",
+          "Day of week": "Sunday",
+          "Year": "2025",
+          "Month": "September",
+          "Day of month": "07",
+          "Hour": "22",
+          "Minute": "00",
+          "Second": "09",
+          "Timezone": "Europe/Berlin (UTC+02:00)"
+        }
+      }
+    ]
+  },
+  "triggerCount": 1,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

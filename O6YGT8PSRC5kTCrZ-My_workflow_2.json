@@ -1,0 +1,65 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1f120b6a-c1ba-4180-9add-2d0cf69e4ac8",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "user",
+        "user": {
+          "__rl": true,
+          "value": "U018KNYP4SV",
+          "mode": "list",
+          "cachedResultName": "arian"
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        220,
+        0
+      ],
+      "id": "4c123370-efdd-4d1a-82ae-2b066b00874f",
+      "name": "Get information about a user",
+      "webhookId": "53e6bf45-8e11-433e-9488-a5b2a05e10ac",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "3kQXhAX5Jx4w7poS",
+          "name": "Slack account 4"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get information about a user",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 0,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
